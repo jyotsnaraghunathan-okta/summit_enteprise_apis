@@ -1,0 +1,33 @@
+# Render Blueprint: deploys both Summit APIs from this repo.
+services:
+  - type: web
+    name: summit-customers-api
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 -I server/mock_server.py summit/summit-customers-API.json
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SUMMIT_API_KEYS   # set in the Render dashboard (comma-separated keys)
+        sync: false
+
+  - type: web
+    name: summit-inventory-api
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 -I server/mock_server.py summit/summit-operations-service-openapi.json
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SUMMIT_ISSUER     # Okta custom authorization server (tokens' iss claim)
+        value: https://oktaforai.oktapreview.com/oauth2/aus17dux32odxoHrq1d8
+      - key: SUMMIT_AUDIENCE
+        value: api://inventory.summit.com

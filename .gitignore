@@ -1,0 +1,10 @@
+# Original reference specs (not part of this repo)
+source/
+
+# Local tooling / editor state
+.claude/
+.env
+*.env
+__pycache__/
+*.pyc
+.DS_Store
